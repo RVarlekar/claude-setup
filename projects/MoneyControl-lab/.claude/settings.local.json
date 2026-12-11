@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(//r/PersonalProject/MoneyControl/.env)",
+      "Edit(//r/PersonalProject/MoneyControl/.env)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Edit(//r/PersonalProject/MoneyControl/**)",
+      "Edit(./config.yaml)",
+      "Edit(./config_us.yaml)",
+      "Edit(./lab/periods.json)",
+      "Edit(./lab/experiments.jsonl)",
+      "Edit(./research/LOG.md)",
+      "Bash(git push *)",
+      "PowerShell(git push *)",
+      "Bash(git merge *)",
+      "PowerShell(git merge *)",
+      "Bash(railway *)",
+      "PowerShell(railway *)",
+      "Bash(*paytm_login*)",
+      "PowerShell(*paytm_login*)",
+      "Bash(*uvicorn*)",
+      "PowerShell(*uvicorn*)",
+      "Bash(*restore_to_railway*)",
+      "Bash(*export_database*)",
+      "mcp__railway",
+      "mcp__plugin_github_github"
+    ]
+  }
+}

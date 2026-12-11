@@ -1,0 +1,1 @@
+- [MoneyControl/BM setup decisions](moneycontrol-copy-and-github-access.md) — BM = new name for MoneyControl; work in R:\beyond_monetary copy (PersonalProject = backup); gh on RVarlekar; r5-fixes pushed but not on main

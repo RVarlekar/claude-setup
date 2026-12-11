@@ -1,0 +1,7 @@
+- [Algo-trading R&D project](algo-trading-rnd-project.md) — R:\R&D layout + brain/ collector → kb/, no paid services (Apify dropped), podcast scout + local Parakeet STT, Thu 20:30 IST collector / 22:30 IST research run, keys in brain/.env, Reddit off (no stealth), no fixed source lists, podcast-RSS transcripts verified
+- [Voice tool design](voice-tool-design.md) — local Hindi/Hinglish STT+TTS: user needs, PostgreSQL schema voice, measured engines (IndicConformer/Nemotron, Supertonic 3), EcoQoS throttling
+- [Storage on R: only](storage-on-r-drive.md) — never download/install/cache on C: for R:\R&D; caches in R:\R&D\.cache, scratch in R:\R&D\.scratch (self-ignored), voice bench env.sh
+- [Ollama-first, Claude as teacher](ollama-first-escalation.md) — scheduler on Ollama; Claude verifies all 2–3 passes so Ollama becomes independent; open cases → Q&A + debate for user (2026-12-04)
+- [Idea lab, India NSE](idea-lab-india.md) — 2026-12-04 decisions: NSE daily first, two lanes, locked A/B/C groups, pre-register, regimes, paper only by user's move
+- [Hindi in the next-step box](hindi-in-next-step-box.md) — wrap_up recap/question/buttons in simple Hindi; user can't read the English box
+- [India NSE trading env](india-nse-trading-env.md) — 2026-12-04: NSE cash daily, Upstox V3 data (NSE ToU forbids scripting), market/trading_env, paper only, survivorship-bias stamp

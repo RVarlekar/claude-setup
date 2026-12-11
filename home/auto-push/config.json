@@ -1,0 +1,31 @@
+{
+    "githubUser":  "RVarlekar",
+    "ownAccounts":  [
+                        "RVarlekar",
+                        "FS-RahulKumarVarlekar"
+                    ],
+    "roots":  [
+                  "R:\\PersonalProject"
+              ],
+    "exclude":  [
+                    ".claude",
+                    "chromium",
+                    "depot_tools",
+                    "markitdown",
+                    "VSCode-win32-x64",
+                    "release",
+                    "Markdown-Viewer-main",
+                    "Git Repo",
+                    "CEH",
+                    "RahulKumar-Copy",
+                    "Onion_Contract",
+                    "AI",
+                    "MyLLM",
+                    "TestAPI-Onion",
+                    "mc-wt"
+                ],
+    "maxFileMB":  95,
+    "maxNewContentMB":  500,
+    "newRepoVisibility":  "public",
+    "setupSync":  "R:\\PersonalProject\\claude-setup\\sync.ps1"
+}

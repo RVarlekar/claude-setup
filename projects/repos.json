@@ -1,0 +1,127 @@
+[
+    {
+        "folder":  "airLLm",
+        "url":  "https://github.com/RVarlekar/airLLm.git",
+        "branch":  "main"
+    },
+    {
+        "folder":  "AIVA",
+        "url":  "https://github.com/RVarlekar/AIVA.git",
+        "branch":  "main"
+    },
+    {
+        "folder":  "AlgoTrading",
+        "url":  "https://github.com/RVarlekar/AlgoTrading.git",
+        "branch":  "main"
+    },
+    {
+        "folder":  "BI_Tool",
+        "url":  "https://github.com/RVarlekar/kelvane.git",
+        "branch":  "main"
+    },
+    {
+        "folder":  "candle-scanner",
+        "url":  "https://github.com/RVarlekar/candle-scanner.git",
+        "branch":  "main"
+    },
+    {
+        "folder":  "claude_session_backup",
+        "url":  "https://github.com/RVarlekar/claude_session_backup.git",
+        "branch":  "discussions"
+    },
+    {
+        "folder":  "codexarix",
+        "url":  "https://github.com/RVarlekar/codexarix.git",
+        "branch":  "main"
+    },
+    {
+        "folder":  "codexarix-db",
+        "url":  "https://github.com/RVarlekar/codexarix-code.git",
+        "branch":  "db-connections",
+        "worktreeOf":  "codexarix-editor"
+    },
+    {
+        "folder":  "codexarix-editor",
+        "url":  "https://github.com/RVarlekar/codexarix-code.git",
+        "branch":  "release-followups"
+    },
+    {
+        "folder":  "codexarix-main",
+        "url":  "https://github.com/RVarlekar/codexarix-code.git",
+        "branch":  "main",
+        "worktreeOf":  "codexarix-editor"
+    },
+    {
+        "folder":  "codexarix-railway",
+        "url":  "https://github.com/RVarlekar/codexarix-code.git",
+        "branch":  "railway-hosting",
+        "worktreeOf":  "codexarix-editor"
+    },
+    {
+        "folder":  "codexarix-sql-demo",
+        "url":  "https://github.com/RVarlekar/codexarix-sql-demo.git",
+        "branch":  "main"
+    },
+    {
+        "folder":  "codexarix-tests",
+        "url":  "https://github.com/RVarlekar/codexarix-tests.git",
+        "branch":  "main"
+    },
+    {
+        "folder":  "CompanyInventory",
+        "url":  "https://github.com/RVarlekar/CompanyInventory.git",
+        "branch":  "main"
+    },
+    {
+        "folder":  "FlutterProject",
+        "url":  "https://github.com/RVarlekar/FlutterProject.git",
+        "branch":  "master"
+    },
+    {
+        "folder":  "Hackathon",
+        "url":  "https://github.com/RVarlekar/Hackathon.git",
+        "branch":  "main"
+    },
+    {
+        "folder":  "jarvis",
+        "url":  "https://github.com/RVarlekar/jarvis.git",
+        "branch":  "main"
+    },
+    {
+        "folder":  "JARVIS v2",
+        "url":  "https://github.com/RVarlekar/JARVIS-v2.git",
+        "branch":  "dev/self-improve"
+    },
+    {
+        "folder":  "JARVIS_V3",
+        "url":  "https://github.com/RVarlekar/JARVIS-v3.git",
+        "branch":  "main"
+    },
+    {
+        "folder":  "MoneyControl",
+        "url":  "https://github.com/RVarlekar/MoneyControl.git",
+        "branch":  "fix/review-findings"
+    },
+    {
+        "folder":  "MoneyControl-lab",
+        "url":  "https://github.com/RVarlekar/MoneyControl.git",
+        "branch":  "research/nse",
+        "worktreeOf":  "MoneyControl"
+    },
+    {
+        "folder":  "MoneyControl-strategies",
+        "url":  "https://github.com/RVarlekar/MoneyControl.git",
+        "branch":  "feat/strategies",
+        "worktreeOf":  "MoneyControl"
+    },
+    {
+        "folder":  "Python Script",
+        "url":  "https://github.com/RVarlekar/Python-Script.git",
+        "branch":  "master"
+    },
+    {
+        "folder":  "SmartBiz",
+        "url":  "https://github.com/RVarlekar/SmartBiz.git",
+        "branch":  "main"
+    }
+]

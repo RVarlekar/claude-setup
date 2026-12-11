@@ -1,0 +1,44 @@
+{
+  "_what": "Allowlist of the Claude rules, memory and helper files kept in this repo. sync.ps1 copies them from this PC into the repo; install.ps1 copies them back on a new PC. Only what is listed here is copied.",
+  "_never": "Office / shared work is NEVER listed here, because this repo is public: the Powerhouse Tracker scheduled task, memories of F:\\ projects (Looker, ShareByVK_sir/nucleus), .credentials.json, redact_literals.local.txt, any .env.",
+
+  "homeFiles": [
+    "CLAUDE.md",
+    "settings.json",
+    "auto-push/auto-push.ps1",
+    "auto-push/config.json",
+    "scheduled-tasks/trading-brain-research-run/SKILL.md"
+  ],
+
+  "stripJsonKeys": {
+    "auto-push/config.json": ["heldForReview*"]
+  },
+
+  "memoryProjects": [
+    "R--PersonalProject",
+    "R--R-D",
+    "R--beyond-monetary"
+  ],
+
+  "windowsTasks": [
+    "Claude Auto-Push GitHub 4PM",
+    "Claude Session Sync 1550",
+    "MoneyControl NSE lab",
+    "TradingBrain-DailyThink",
+    "TradingBrain-WebApp",
+    "TradingBrain-WeeklyCollector",
+    "TradingBrain-WeeklyDbBackup"
+  ],
+
+  "projectLocalFiles": {
+    "MoneyControl-lab": [
+      "CLAUDE.local.md",
+      ".claude/settings.local.json"
+    ]
+  },
+
+  "roots": [
+    "R:\\PersonalProject"
+  ],
+  "githubUser": "RVarlekar"
+}

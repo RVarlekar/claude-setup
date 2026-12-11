@@ -1,0 +1,9 @@
+- [Daily 4 PM GitHub backup](daily-4pm-github-backup.md) — all R:\PersonalProject work pushed 16:00 to RVarlekar; new repos PUBLIC
+- [Daily 5 PM push + merge](daily-5pm-push-merge.md) — by 17:00: work resolved, A2A resolved, pushed, merged to main conflict-free
+- [Session discussions repo](session-discussions-repo.md) — claude_session_backup (branch discussions), synced 15:50, keep updating
+- [User working style](user-working-style.md) — Hindi replies, closing sections, free/local, R: only, discuss first
+- [Projects map](projects-map.md) — central Ollama, teacher-student, R&D brain, MoneyControl lab
+- [MoneyControl branch deadline](moneycontrol-branch-deadline.md) — conflicting branches (r5-fixes etc.) resolve by Fri 11 / Sat 12 Dec 2026
+- [Local Postgres = native 5432](local-postgres-native-not-docker.md) — use PostgreSQL 18 service on 5432 (pgAdmin), never Docker (5433 is Docker)
+- [No MoneyControl deploy in market hours](moneycontrol-no-market-hours-deploy.md) — push main only before 09:00 / after 15:45 IST weekdays; restart kills Paytm feed
+- [claude-setup repo](claude-setup-repo.md) — rules/memory/tasks outside git backed up in R:\PersonalProject\claude-setup (public); new PC = install.ps1
