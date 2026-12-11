@@ -30,6 +30,11 @@
         "branch":  "discussions"
     },
     {
+        "folder":  "claude-setup",
+        "url":  "https://github.com/RVarlekar/claude-setup.git",
+        "branch":  "main"
+    },
+    {
         "folder":  "codexarix",
         "url":  "https://github.com/RVarlekar/codexarix.git",
         "branch":  "main"
