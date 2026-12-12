@@ -19,7 +19,8 @@ finishes before 17:00.
 - Merge into `main` only when the merge is conflict-free and the project's tests pass on the merged result; never
   force-push; never resolve a conflict by dropping someone's work silently. If a branch cannot merge cleanly by 17:00,
   push it as-is and report the blocker in Hindi instead of forcing it.
-- MoneyControl: `main` may deploy to Railway and touches real money (Paytm), so confirm with the user before merging
+- MoneyControl (since 11 Dec 2026, see [[moneycontrol-branch-roles]]): the 17:00 merge target is **`main-dev`** (staging);
+  `main` is production and gets main-dev only with the owner's explicit yes. Older note: `main` may deploy to Railway and touches real money (Paytm), so confirm with the user before merging
   real-money changes. 2026-12-07 the user approved merging fix/review-findings, fix/accounts-security and research/nse
   (+deploy); approval was for that day only, ask again next time.
 - "A2A" in MoneyControl = the agent-to-agent review rounds (challenger findings in commit messages/DECISIONS.md).

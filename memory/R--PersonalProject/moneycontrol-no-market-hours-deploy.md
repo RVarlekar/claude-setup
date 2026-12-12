@@ -18,3 +18,5 @@ paper J&KBANK position was squared off 3.5 h late (18:51 IST). Two more deploys 
 **How to apply:** push/merge MoneyControl `main` only before 09:00 or after 15:45 IST on NSE weekdays (weekends any time);
 push branches during the day instead. This fits the 17:00 merge rule in [[daily-5pm-push-merge]] (merge 15:45-17:00).
 Fix options for the feed (fallback quotes, last-tick square-off, feed-down alert) were proposed to the user 2026-12-08.
+Since 11 Dec 2026 `main` is production and `main-dev` is staging ([[moneycontrol-branch-roles]]): day work goes to main-dev; this
+time rule applies to every merge into `main`, which also needs the owner's yes.

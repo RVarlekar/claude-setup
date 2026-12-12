@@ -25,6 +25,9 @@
   never "resolve" a conflict by silently dropping work: if something cannot merge cleanly by 17:00, push the branch
   as it is and tell me what blocks it.
 - Real-money code (MoneyControl live/Paytm, anything that deploys from `main`): ask me before merging it.
+- **MoneyControl (since 11 Dec 2026): `main` = production, `main-dev` = staging.** All work, tests and lab testing are
+  merged into `main-dev` (that is the 17:00 target there). `main` gets `main-dev` only with my explicit yes, on weekdays
+  after 15:45 IST and with live not armed (AGENTS.md in the repo).
 
 ## Rules and memory backup: claude-setup repo
 - `R:\PersonalProject\claude-setup` (GitHub `RVarlekar/claude-setup`, PUBLIC) holds this file, settings.json,
