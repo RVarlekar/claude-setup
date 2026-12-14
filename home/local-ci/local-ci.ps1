@@ -19,7 +19,7 @@ param(
   # tests that serve the built frontend need it built first, the same order as the GitHub workflow.
   [string]$BeforeCheck = "if exist frontend\package.json (cd frontend && npm run build)",
   [string]$WorkRoot = "D:\local-ci",
-  [int]$TimeoutMinutes = 30,
+  [int]$TimeoutMinutes = 45,   # the MoneyControl suite alone is ~17 min (Dec 2026)
   [int]$Pr = 0,
   [switch]$DryRun,
   [switch]$Force   # run again even if this head already has a result
@@ -34,9 +34,19 @@ New-Item -ItemType Directory -Force -Path $wtRoot, $logRoot | Out-Null
 $lock = Join-Path $WorkRoot "run.lock"
 if (Test-Path $lock) {
   $age = (Get-Date) - (Get-Item $lock).LastWriteTime
-  if ($age.TotalMinutes -lt ($TimeoutMinutes * 4)) { Write-Host "Another run is active (lock $([int]$age.TotalMinutes) min old). Exiting."; exit 0 }
+  $owner = (Get-Content $lock -ErrorAction SilentlyContinue | Select-Object -First 1) -as [int]
+  $alive = $owner -and (Get-Process -Id $owner -ErrorAction SilentlyContinue)
+  if ($alive -and $age.TotalMinutes -lt ($TimeoutMinutes * 4)) { Write-Host "Another run is active (PID $owner, lock $([int]$age.TotalMinutes) min old). Exiting."; exit 0 }
 }
 Set-Content $lock $PID
+
+# Stop a process and everything it started. Process.Kill() alone leaves pytest running as an orphan, which
+# keeps the worktree's files locked and slows down the next PR's run.
+function Stop-Tree($procId) { cmd /c "taskkill /T /F /PID $procId" 2>&1 | Out-Null }
+# The checks run with unbuffered Python output (so a hang still leaves a readable log) and pytest's built-in
+# faulthandler: a test running longer than 5 minutes gets its stack written to the .err log.
+$env:PYTHONUNBUFFERED = "1"
+$env:PYTEST_ADDOPTS = "-o faulthandler_timeout=300 --durations=15"
 
 function Write-Log($msg) { $line = "$(Get-Date -Format s)  $msg"; Write-Host $line; Add-Content (Join-Path $logRoot "local-ci.log") $line }
 function Set-Status($sha, $state, $desc) {
@@ -47,7 +57,31 @@ function Set-Status($sha, $state, $desc) {
 }
 function Get-FileHashOrNone($p) { if (Test-Path $p) { (Get-FileHash $p -Algorithm SHA256).Hash } else { "none" } }
 
+# Remove a CI worktree folder. The cache links are unlinked first, so removal never reaches the main checkout's
+# .venv or node_modules. A folder git no longer knows (half deleted by an earlier run) is deleted directly, but
+# only when no link of any kind is left inside it. Returns $true when the folder is gone.
+function Remove-Worktree($d) {
+  if (-not (Test-Path $d)) { return $true }
+  foreach ($j in @((Join-Path $d ".venv"), (Join-Path $d "frontend\node_modules"))) {
+    if ((Test-Path $j) -and ((Get-Item $j -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)) { cmd /c rmdir "$j" | Out-Null }
+  }
+  git -C $RepoPath worktree remove --force $d 2>&1 | Out-Null
+  if (Test-Path $d) {
+    $links = cmd /c "dir /s /b /aL `"$d`" 2>nul"   # /aL lists links without following them
+    if ($links) { Write-Log "  $d still holds a link ($(@($links)[0])): not deleted"; return $false }
+    cmd /c "rd /s /q `"$d`" 2>nul" | Out-Null
+  }
+  git -C $RepoPath worktree prune 2>&1 | Out-Null
+  return -not (Test-Path $d)
+}
+
 try {
+  # worktrees left behind by a crashed or killed run (this run holds the lock, so none of them is ours)
+  Get-ChildItem $wtRoot -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+    if (Remove-Worktree $_.FullName) { Write-Log "stale worktree $($_.Name) removed" }
+    else { Write-Log "stale worktree $($_.Name) could not be removed (files still in use?)" }
+  }
+
   $prs = gh pr list -R $repo --state open --json number,headRefOid,isDraft,title | ConvertFrom-Json
   if ($Pr) { $prs = @($prs | Where-Object { $_.number -eq $Pr }) }
   Write-Log "repo ${repo}: $(@($prs).Count) open PR(s) to look at"
@@ -64,9 +98,9 @@ try {
     $start = Get-Date
     try {
       git -C $RepoPath fetch --quiet origin "pull/$n/head" 2>&1 | Out-Null
-      if (Test-Path $dir) { git -C $RepoPath worktree remove --force $dir 2>&1 | Out-Null }
+      if (-not (Remove-Worktree $dir)) { throw "an old folder for this head could not be removed (files in use?)" }
       git -C $RepoPath worktree add --detach $dir $sha 2>&1 | Out-Null
-      if (-not (Test-Path $dir)) { throw "worktree was not created" }
+      if (-not (Test-Path $dir) -or (git -C $dir rev-parse HEAD 2>$null) -ne $sha) { throw "worktree was not created" }
 
       # warm caches from the main checkout (read-only use)
       $venv = Join-Path $RepoPath ".venv"
@@ -89,7 +123,11 @@ try {
       $proc = Start-Process powershell -ArgumentList @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "`"$script`"") `
         -WorkingDirectory $dir -RedirectStandardOutput $log -RedirectStandardError "$log.err" -PassThru -WindowStyle Hidden
       $null = $proc.Handle   # PowerShell 5.1: without the cached handle, ExitCode stays empty after a timed wait
-      if (-not $proc.WaitForExit($TimeoutMinutes * 60 * 1000)) { $proc.Kill(); throw "timed out after $TimeoutMinutes min" }
+      if (-not $proc.WaitForExit($TimeoutMinutes * 60 * 1000)) {
+        Stop-Tree $proc.Id
+        $last = (Get-Content $log -Tail 1 -ErrorAction SilentlyContinue)
+        throw "timed out after $TimeoutMinutes min$(if ($last) { ", last output: $last" })"
+      }
       $proc.WaitForExit()
       $code = $proc.ExitCode
       if ($null -eq $code) { throw "could not read the check script exit code" }
@@ -100,12 +138,9 @@ try {
     } catch {
       Set-Status $sha "error" "local CI error: $($_.Exception.Message)"
     } finally {
-      # remove the cache links first so removing the worktree never touches the main checkout's files
-      foreach ($j in @((Join-Path $dir ".venv"), (Join-Path $dir "frontend\node_modules"))) {
-        if ((Test-Path $j) -and ((Get-Item $j -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)) { cmd /c rmdir $j | Out-Null }
-      }
-      if (Test-Path $dir) { git -C $RepoPath worktree remove --force $dir 2>&1 | Out-Null }
-      git -C $RepoPath worktree prune 2>&1 | Out-Null
+      if ($proc -and -not $proc.HasExited) { Stop-Tree $proc.Id }
+      $proc = $null
+      if (-not (Remove-Worktree $dir)) { Write-Log "  worktree $dir could not be removed; the next pass retries" }
     }
   }
 } finally { Remove-Item $lock -ErrorAction SilentlyContinue }

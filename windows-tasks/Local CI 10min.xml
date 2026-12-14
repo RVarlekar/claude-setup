@@ -15,6 +15,7 @@
     <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
     <ExecutionTimeLimit>PT2H</ExecutionTimeLimit>
     <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <Priority>5</Priority>
     <StartWhenAvailable>true</StartWhenAvailable>
     <IdleSettings>
       <Duration>PT10M</Duration>
