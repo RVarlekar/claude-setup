@@ -7,7 +7,8 @@
     "settings.json",
     "auto-push/auto-push.ps1",
     "auto-push/config.json",
-    "scheduled-tasks/trading-brain-research-run/SKILL.md"
+    "scheduled-tasks/trading-brain-research-run/SKILL.md",
+    "local-ci/local-ci.ps1"
   ],
 
   "stripJsonKeys": {
@@ -27,7 +28,8 @@
     "TradingBrain-DailyThink",
     "TradingBrain-WebApp",
     "TradingBrain-WeeklyCollector",
-    "TradingBrain-WeeklyDbBackup"
+    "TradingBrain-WeeklyDbBackup",
+    "Local CI 10min"
   ],
 
   "projectLocalFiles": {

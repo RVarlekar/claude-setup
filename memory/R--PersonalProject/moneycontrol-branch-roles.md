@@ -20,3 +20,5 @@ On 12 Dec 2026 the owner repeated the rule in Hindi:
 - Merge `main-dev` → `main` only with the owner's explicit yes for that merge, on a weekday after 15:45 IST (or a holiday), with live not armed. That is AGENTS.md and CODING_AGENT_INSTRUCTIONS §5.6.
 - The lab (`research/nse`) merges `origin/main-dev`, not main.
 - The daily 17:00 rule ([[daily-5pm-push-merge]]) means merged into **main-dev** for MoneyControl.
+- Data age (owner, 12 Dec 2026): lab and main-dev testing use data up to the last finished trading day (T-1). Today's candle is
+  never stored while the market is open, and that is fine: do not wait for 15:30. This is written in AGENTS.md, lab/CLAUDE.md and lab/day_shift.ps1.

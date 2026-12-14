@@ -7,4 +7,5 @@
 - [Local Postgres = native 5432](local-postgres-native-not-docker.md) — use PostgreSQL 18 service on 5432 (pgAdmin), never Docker (5433 is Docker)
 - [No MoneyControl deploy in market hours](moneycontrol-no-market-hours-deploy.md) — push main only before 09:00 / after 15:45 IST weekdays; restart kills Paytm feed
 - [claude-setup repo](claude-setup-repo.md) — rules/memory/tasks outside git backed up in R:\PersonalProject\claude-setup (public); new PC = install.ps1
-- [MoneyControl branch roles](moneycontrol-branch-roles.md) — main = production (owner's yes only), main-dev = staging: all work/tests/lab go to main-dev
+- [MoneyControl fresh worktree checks](moneycontrol-fresh-worktree-checks.md) — new worktree: .venv junction + frontend build first, else 4 UI smoke timeouts
+- [MoneyControl branch roles](moneycontrol-branch-roles.md) — main = production (owner yes only), main-dev = staging for all work/tests/lab; lab data T-1 is fine
