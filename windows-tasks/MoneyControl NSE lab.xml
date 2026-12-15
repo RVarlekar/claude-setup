@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-16"?>
 <Task version="1.3" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
   <RegistrationInfo>
-    <Description>MoneyControl NSE research lab day shift: 09:00-15:45 Mon-Fri, finished before 16:00</Description>
+    <Description>MoneyControl NSE research lab day shift: 08:30-15:45 Mon-Fri on Railway's data (T-1), finished before 16:00</Description>
     <URI>\MoneyControl NSE lab</URI>
   </RegistrationInfo>
   <Principals>
@@ -13,7 +13,7 @@
   <Settings>
     <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
     <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
-    <ExecutionTimeLimit>PT6H55M</ExecutionTimeLimit>
+    <ExecutionTimeLimit>PT7H25M</ExecutionTimeLimit>
     <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
     <StartWhenAvailable>true</StartWhenAvailable>
     <IdleSettings>
@@ -26,7 +26,7 @@
   </Settings>
   <Triggers>
     <CalendarTrigger>
-      <StartBoundary>2026-12-07T09:00:00+05:30</StartBoundary>
+      <StartBoundary>2026-12-15T08:30:00+05:30</StartBoundary>
       <ScheduleByWeek>
         <WeeksInterval>1</WeeksInterval>
         <DaysOfWeek>

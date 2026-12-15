@@ -23,6 +23,17 @@
       "PowerShell(*uvicorn*)",
       "Bash(*restore_to_railway*)",
       "Bash(*export_database*)",
+      "PowerShell(cmd /c:*)",
+      "PowerShell(cmd.exe /c:*)",
+      "PowerShell(cmd /k:*)",
+      "PowerShell(Start-Process:*)",
+      "PowerShell(start :*)",
+      "PowerShell(wt :*)",
+      "Bash(cmd /c:*)",
+      "Bash(cmd.exe /c:*)",
+      "Bash(cmd //c:*)",
+      "Bash(start :*)",
+      "Bash(powershell -Command Start-Process:*)",
       "mcp__railway",
       "mcp__plugin_github_github"
     ]

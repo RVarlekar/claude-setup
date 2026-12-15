@@ -103,6 +103,11 @@
         "branch":  "main"
     },
     {
+        "folder":  "local-ci-studio",
+        "url":  "https://github.com/RVarlekar/local-ci-studio.git",
+        "branch":  "main"
+    },
+    {
         "folder":  "MoneyControl",
         "url":  "https://github.com/RVarlekar/MoneyControl.git",
         "branch":  "fix/review-findings"

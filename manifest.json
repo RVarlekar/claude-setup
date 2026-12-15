@@ -33,6 +33,10 @@
   ],
 
   "projectLocalFiles": {
+    "MoneyControl": [
+      "CLAUDE.local.md",
+      ".claude/settings.local.json"
+    ],
     "MoneyControl-lab": [
       "CLAUDE.local.md",
       ".claude/settings.local.json"
