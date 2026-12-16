@@ -1,0 +1,4 @@
+- [Plan 21 progress](plan21-limits-arming-progress.md) — all 4 steps in main-dev by 15 Dec (#47, #49, #55, #57); not yet on main
+- [No extra console windows](no-extra-console-windows.md) — never cmd /c, start, Start-Process; run inline, servers via run_in_background
+- [Merge routine for main-dev PRs](moneycontrol-merge-routine.md) — merge main-dev in, full check via push hook, then gh merge
+- [Voice-dictated Hindi requests](voice-dictated-hindi-requests.md) — garbled words ("रेज्यूमे"=Railway); restate goal before building
