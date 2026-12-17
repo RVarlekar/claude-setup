@@ -1,4 +1,5 @@
-- [Plan 21 progress](plan21-limits-arming-progress.md) — all 4 steps in main-dev by 15 Dec (#47, #49, #55, #57); not yet on main
+- [Risk engine / release status](plan21-limits-arming-progress.md) — all built steps in main-dev by 16 Dec (#47-#72); main untouched; first release Sat 19 Dec, needs DB backup
 - [No extra console windows](no-extra-console-windows.md) — never cmd /c, start, Start-Process; run inline, servers via run_in_background
 - [Merge routine for main-dev PRs](moneycontrol-merge-routine.md) — merge main-dev in, full check via push hook, then gh merge
+- [Rename to tesCases1](rename-to-tescases1.md) — 2-step plan; PR #73 merges only after the folder rename; step 2 needs yes
 - [Voice-dictated Hindi requests](voice-dictated-hindi-requests.md) — garbled words ("रेज्यूमे"=Railway); restate goal before building
