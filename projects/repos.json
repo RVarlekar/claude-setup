@@ -108,21 +108,21 @@
         "branch":  "main"
     },
     {
-        "folder":  "MoneyControl",
-        "url":  "https://github.com/RVarlekar/MoneyControl.git",
-        "branch":  "fix/review-findings"
-    },
-    {
         "folder":  "MoneyControl-lab",
         "url":  "https://github.com/RVarlekar/MoneyControl.git",
         "branch":  "research/nse",
-        "worktreeOf":  "MoneyControl"
+        "worktreeOf":  "testCase1"
     },
     {
         "folder":  "MoneyControl-strategies",
         "url":  "https://github.com/RVarlekar/MoneyControl.git",
         "branch":  "feat/strategies",
-        "worktreeOf":  "MoneyControl"
+        "worktreeOf":  "testCase1"
+    },
+    {
+        "folder":  "postgres-sync",
+        "url":  "https://github.com/RVarlekar/postgres-sync.git",
+        "branch":  "main"
     },
     {
         "folder":  "Python Script",
@@ -133,5 +133,10 @@
         "folder":  "SmartBiz",
         "url":  "https://github.com/RVarlekar/SmartBiz.git",
         "branch":  "main"
+    },
+    {
+        "folder":  "testCase1",
+        "url":  "https://github.com/RVarlekar/MoneyControl.git",
+        "branch":  "fix/review-findings"
     }
 ]
