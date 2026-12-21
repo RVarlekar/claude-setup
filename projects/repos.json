@@ -137,6 +137,6 @@
     {
         "folder":  "testCase1",
         "url":  "https://github.com/RVarlekar/MoneyControl.git",
-        "branch":  "fix/review-findings"
+        "branch":  "main-dev"
     }
 ]
