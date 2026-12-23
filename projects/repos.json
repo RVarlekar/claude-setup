@@ -108,12 +108,6 @@
         "branch":  "main"
     },
     {
-        "folder":  "MoneyControl-lab",
-        "url":  "https://github.com/RVarlekar/MoneyControl.git",
-        "branch":  "research/nse",
-        "worktreeOf":  "testCase1"
-    },
-    {
         "folder":  "MoneyControl-strategies",
         "url":  "https://github.com/RVarlekar/MoneyControl.git",
         "branch":  "feat/strategies",
