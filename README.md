@@ -12,6 +12,7 @@ Claude Code के मेरे rules, memory और helper files, जो अप
 | `windows-tasks/` | Task Scheduler tasks (4 PM push, 15:50 session sync, lab day shift, TradingBrain) | Task Scheduler |
 | `projects/repos.json` | मेरे सारे GitHub projects, उनकी branch और worktrees | `R:\PersonalProject\` |
 | `projects/<project>/` | project की local-only files, जैसे MoneyControl-lab की `CLAUDE.local.md` और `.claude/settings.local.json` (deny rules) | उस project में |
+| `skills-setup/` | चुने हुए Claude skills दूसरे PC या Mac पर लगाने की guide और scripts ([SETUP.md](skills-setup/SETUP.md)) | हाथ से चलाओ, `install.ps1` इसे नहीं चलाता |
 
 Project के अपने rules (`AGENTS.md`, `CLAUDE.md`, `lab/CLAUDE.md`, `.githooks/`) उसी project के repo में हैं। वे clone के साथ अपने आप आ जाते हैं।
 

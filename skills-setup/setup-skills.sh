@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Copies reviewed skill folders from GitHub, each pinned to the reviewed commit.
+# Default: 5 small skills (few tokens). Heavier ones only when named:
+#   archify  ui-ux-pro-max  writing-for-agents
+# No plugins, hooks or settings changes. An existing skill folder is skipped, never overwritten.
+# Usage: bash setup-skills.sh [extra-skill ...]
+# Other folder: SKILLS_TARGET=/path bash setup-skills.sh
+set -eu
+TARGET="${SKILLS_TARGET:-$HOME/.claude/skills}"
+for x in "$@"; do case "$x" in archify|ui-ux-pro-max|writing-for-agents) ;; *) echo "unknown extra skill: $x"; exit 1;; esac; done
+want() { case " $EXTRA " in *" $1 "*) return 0;; *) return 1;; esac; }
+EXTRA="$*"
+command -v git >/dev/null || { echo "git is not installed"; exit 1; }
+mkdir -p "$TARGET"
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+n=0
+get() { # repo commit path...
+  repo="$1"; commit="$2"; shift 2
+  n=$((n+1)); d="$TMP/$n"
+  git init -q "$d"
+  git -C "$d" config core.autocrlf false
+  git -C "$d" remote add origin "https://github.com/$repo"
+  git -C "$d" sparse-checkout set "$@"
+  git -C "$d" fetch -q --depth 1 --filter=blob:none origin "$commit"
+  git -C "$d" -c advice.detachedHead=false checkout -q FETCH_HEAD
+  for p in "$@"; do
+    name="${p##*/}"
+    [ -f "$d/$p/SKILL.md" ] || { echo "ERROR: $p has no SKILL.md"; exit 1; }
+    if [ -e "$TARGET/$name" ]; then echo "skipped (already there): $name"
+    else cp -R "$d/$p" "$TARGET/$name"; echo "added: $name"; fi
+  done
+}
+if want archify; then get tt-a1i/archify 61a8366a3cb50b2c6c69a0b9570adce324bcce15 archify; fi
+get obra/superpowers 522986dabe61efd8bee711a6ffe30df679cf6195 skills/verification-before-completion skills/receiving-code-review
+get mattpocock/skills 688f28b1fffc493a91d0d92f4a41ec1a8a853194 skills/productivity/handoff skills/productivity/grilling skills/productivity/grill-me
+if want writing-for-agents; then get mattpocock/skills 688f28b1fffc493a91d0d92f4a41ec1a8a853194 skills/productivity/writing-for-agents; fi
+if want ui-ux-pro-max; then get nextlevelbuilder/ui-ux-pro-max-skill 05005b894a4aea3a95158811623df70d3e7ce00d .claude/skills/ui-ux-pro-max; fi
+echo "Done: $TARGET"
