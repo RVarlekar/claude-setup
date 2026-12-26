@@ -3,6 +3,8 @@
 Default में सिर्फ़ 5 हल्के skills लगते हैं। Plugin, hook या settings में कोई बदलाव नहीं होता।
 हर skill उसी commit से आता है जो जाँचा गया था। पहले से मौजूद skill को script छूती नहीं है।
 
+पूरा क्रम और MoneyControl के 3 skills: [PLAN.md](PLAN.md)
+
 ## Steps
 
 1. दूसरे system पर Git और Claude Code होने चाहिए। वहाँ यह repo लाओ:

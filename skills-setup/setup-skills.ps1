@@ -1,10 +1,12 @@
 # Copies reviewed skill folders from GitHub, each pinned to the reviewed commit.
 # Default: 5 small skills (few tokens). Heavier ones only with -Extra:
 #   archify, ui-ux-pro-max, writing-for-agents
+# With -Project <repo folder>: only the 3 project skills, into <repo>\.claude\skills (see PLAN.md).
 # No plugins, hooks or settings changes. An existing skill folder is skipped, never overwritten.
 param(
   [string]$Target = (Join-Path $HOME '.claude\skills'),
-  [string]$Extra = ''   # comma separated
+  [string]$Extra = '',   # comma separated
+  [string]$Project = ''  # a git repository folder
 )
 $ErrorActionPreference = 'Stop'
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw 'git is not installed' }
@@ -14,6 +16,17 @@ $repos = @(
   @{ Repo='mattpocock/skills'; Commit='688f28b1fffc493a91d0d92f4a41ec1a8a853194'; Paths=@('skills/productivity/handoff','skills/productivity/grilling','skills/productivity/grill-me','skills/productivity/writing-for-agents') },
   @{ Repo='nextlevelbuilder/ui-ux-pro-max-skill'; Commit='05005b894a4aea3a95158811623df70d3e7ce00d'; Paths=@('.claude/skills/ui-ux-pro-max') }
 )
+if ($Project) {
+  if ($Extra) { throw 'use -Extra and -Project in separate runs' }
+  $Project = (Resolve-Path $Project).ProviderPath
+  if (-not (Test-Path (Join-Path $Project '.git'))) { throw "not the top folder of a git repository: $Project" }
+  $Target = Join-Path $Project '.claude\skills'
+  $repos = @(
+    @{ Repo='tradingview/lightweight-charts'; Commit='f095ffc364579ae2b218aa84649c341411bc7bac'; Paths=@('.github/skills/lightweight-charts') },
+    @{ Repo='aperiodic-io/quant-skills'; Commit='38c54aa5597a3edd5321ba0e85bf2592dfc6ff08'; Paths=@('plugins/quant-foundations/skills/lookahead-audit') },
+    @{ Repo='HimanshuJ16/Algo-Trading-Skills'; Commit='925e831b1fbd0bdb7e72200536b97d7e9d191c38'; Paths=@('skills/order-placement-idempotency') }
+  )
+}
 $optional = 'archify','ui-ux-pro-max','writing-for-agents'
 $extras = @($Extra -split '[,\s]+' | Where-Object { $_ })
 foreach ($x in $extras) { if ($optional -notcontains $x) { throw "unknown extra skill: $x" } }
@@ -39,6 +52,18 @@ try {
       if (-not (Test-Path (Join-Path $src 'SKILL.md'))) { throw "$p has no SKILL.md" }
       if (Test-Path $dst) { Write-Output "skipped (already there): $name" }
       else { Copy-Item $src $dst -Recurse; Write-Output "added: $name" }
+    }
+  }
+  if ($Project) {
+    # keep the copied skills out of this repository's commits (local setting, nothing is committed)
+    $ex = "$(& git '-C' $Project rev-parse --git-path info/exclude)"
+    if ($LASTEXITCODE -ne 0) { throw 'git failed: rev-parse' }
+    if (-not [IO.Path]::IsPathRooted($ex)) { $ex = Join-Path $Project $ex }
+    New-Item -ItemType Directory -Force (Split-Path $ex) | Out-Null
+    $have = @(if (Test-Path $ex) { [IO.File]::ReadAllLines($ex) })
+    foreach ($r in $repos) {
+      $line = '/.claude/skills/' + (Split-Path $r.Paths[0] -Leaf) + '/'
+      if ($have -notcontains $line) { [IO.File]::AppendAllText($ex, "`n$line`n") }
     }
   }
   Write-Output "Done: $Target"
