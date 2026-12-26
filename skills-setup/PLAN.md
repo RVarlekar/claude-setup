@@ -117,3 +117,9 @@ Script इन 3 folders के नाम project की `.git/info/exclude` म�
 
 - Windows की script और shell script, दोनों Windows PC पर खाली test repo में चलाई गईं।
 - असली Mac पर अभी नहीं चलाया। Claude Code के अंदर इन 3 skills को काम करते भी अभी नहीं देखा; वह step 5 में होगा।
+
+## पूरी research
+
+- [9 repos की जाँच](research/skill-repos-review.md)
+- [MoneyControl के लिए skills](research/project-skills-shortlist.md)
+- [सोचने और जाँचने के skills](research/thinking-skills-shortlist.md)
