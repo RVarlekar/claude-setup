@@ -131,6 +131,6 @@
     {
         "folder":  "testCase1",
         "url":  "https://github.com/RVarlekar/MoneyControl.git",
-        "branch":  "feature/upstox-login-survives-restart"
+        "branch":  "main-dev"
     }
 ]
