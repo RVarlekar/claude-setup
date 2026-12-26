@@ -1,5 +1,5 @@
 # Copies reviewed skill folders from GitHub, each pinned to the reviewed commit.
-# Default: 5 small skills (few tokens). Heavier ones only with -Extra:
+# Default: 11 small skills (about 560 tokens). Heavier ones only with -Extra:
 #   archify, ui-ux-pro-max, writing-for-agents
 # With -Project <repo folder>: only the 3 project skills, into <repo>\.claude\skills (see PLAN.md).
 # No plugins, hooks or settings changes. An existing skill folder is skipped, never overwritten.
@@ -14,6 +14,10 @@ $repos = @(
   @{ Repo='tt-a1i/archify'; Commit='61a8366a3cb50b2c6c69a0b9570adce324bcce15'; Paths=@('archify') },
   @{ Repo='obra/superpowers'; Commit='522986dabe61efd8bee711a6ffe30df679cf6195'; Paths=@('skills/verification-before-completion','skills/receiving-code-review') },
   @{ Repo='mattpocock/skills'; Commit='688f28b1fffc493a91d0d92f4a41ec1a8a853194'; Paths=@('skills/productivity/handoff','skills/productivity/grilling','skills/productivity/grill-me','skills/productivity/writing-for-agents') },
+  @{ Repo='product-on-purpose/thinking-framework-skills'; Commit='b3d13f735f1632c70ca43863cc4c15c4538a3d28'; Paths=@('skills/think-draft-blind-verification','skills/think-evidence-vs-inference-sort') },
+  @{ Repo='phuryn/pm-skills'; Commit='9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef'; Paths=@('pm-execution/skills/strategy-red-team') },
+  @{ Repo='getsentry/skills'; Commit='6bc9c0e69772c3511c424a063e78f396566927dd'; Paths=@('skills/prompt-optimizer') },
+  @{ Repo='tjboudreaux/cc-thinking-skills'; Commit='7b8fece345dfaa11773be7152ccd194589cb5437'; Paths=@('skills/thinking-pre-mortem','skills/thinking-scientific-method') },
   @{ Repo='nextlevelbuilder/ui-ux-pro-max-skill'; Commit='05005b894a4aea3a95158811623df70d3e7ce00d'; Paths=@('.claude/skills/ui-ux-pro-max') }
 )
 if ($Project) {

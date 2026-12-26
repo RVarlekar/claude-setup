@@ -7,7 +7,7 @@
 
 | हिस्सा | कहाँ लगेगा | Skills | हर session |
 |---|---|---|---|
-| A. सबके लिए | `~/.claude/skills` | 5 | करीब 150 tokens |
+| A. सबके लिए | `~/.claude/skills` | 11 | करीब 560 tokens |
 | B. MoneyControl के लिए | उस project का `.claude/skills` | 3 | करीब 300 tokens, सिर्फ़ उसी project में |
 
 पूरी SKILL.md तभी पढ़ी जाती है जब skill काम में आता है।
@@ -25,7 +25,7 @@
   ```
 
   पहले से है तो उसके अंदर `git pull`। आगे के commands `claude-setup/skills-setup` से चलाओ।
-- [ ] **3. A वाले 5 skills लगाओ।**
+- [ ] **3. A वाले 11 skills लगाओ।**
 
   Windows: `powershell -ExecutionPolicy Bypass -File .\setup-skills.ps1`
 
@@ -40,8 +40,37 @@
 
   जाँच: `Done:` दिखे, और project में `git status` इन 3 folders को न दिखाए।
 - [ ] **5. Claude Code का नया session** project में खोलो और पूछो कि कौन से skills मिल रहे हैं।
-  जाँच: नीचे के 3 नाम दिखें, और `/handoff` और `/grill-me` चलें।
-- [ ] **6. एक हफ़्ते बाद देखो।** जो skill काम नहीं आया, उसका folder हटा दो।
+  जाँच: B के 3 नाम दिखें, और `/handoff`, `/grill-me` और `/thinking-pre-mortem` चलें।
+- [ ] **6. हर prompt वाला नियम जोड़ो।** नीचे "हर prompt के लिए नियम" वाला हिस्सा उस machine की `~/.claude/CLAUDE.md` के अंत में जोड़ो। बाकी कुछ मत बदलो। इस repo का `install.ps1` चलाना हो तो पहले उसे चलाओ, क्योंकि वह भी `CLAUDE.md` लगाता है।
+  जाँच: नियम file में एक ही बार हो।
+- [ ] **7. एक हफ़्ते बाद देखो।** जो skill काम नहीं आया, उसका folder हटा दो।
+
+## A के 11 skills
+
+पहले 5 (काम करने के) की सूची [SETUP.md](SETUP.md) में है। सोचने-जाँचने के 6:
+
+| Skill | कब काम आएगा | ध्यान दो |
+|---|---|---|
+| [think-evidence-vs-inference-sort](https://github.com/product-on-purpose/thinking-framework-skills/tree/b3d13f735f1632c70ca43863cc4c15c4538a3d28/skills/think-evidence-vs-inference-sort) | किसी जवाब पर भरोसा करने से पहले | बताता है कि बात सबूत है या अंदाज़ा; सच है या नहीं, यह नहीं |
+| [think-draft-blind-verification](https://github.com/product-on-purpose/thinking-framework-skills/tree/b3d13f735f1632c70ca43863cc4c15c4538a3d28/skills/think-draft-blind-verification) | याद से लिखे नाम, तारीख़ और आँकड़े जाँचने हों | सिर्फ़ तब, जब source न हो। Source हो तो सीधे उसी से मिलाओ। Logic, हिसाब या राय के लिए नहीं |
+| [strategy-red-team](https://github.com/phuryn/pm-skills/tree/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-execution/skills/strategy-red-team) | Plan पर हाँ कहने से पहले | "दूसरे model से राय" वाला विकल्प माँगने पर ही; उसमें plan बाहर जाता है |
+| [prompt-optimizer](https://github.com/getsentry/skills/tree/6bc9c0e69772c3511c424a063e78f396566927dd/skills/prompt-optimizer) | बार-बार काम आने वाला prompt लिखना या सुधारना हो | एक बार के छोटे prompt के लिए भारी है |
+| [thinking-pre-mortem](https://github.com/tjboudreaux/cc-thinking-skills/tree/7b8fece345dfaa11773be7152ccd194589cb5437/skills/thinking-pre-mortem) | बड़ा काम या release शुरू करने से पहले | नाम लेकर बुलाना पड़ता है |
+| [thinking-scientific-method](https://github.com/tjboudreaux/cc-thinking-skills/tree/7b8fece345dfaa11773be7152ccd194589cb5437/skills/thinking-scientific-method) | Bug की कई वजहें हो सकती हों | नाम लेकर बुलाना पड़ता है |
+
+ये skills Claude को ज़्यादा समझदार नहीं बनाते, जाँच के steps पक्के करवाते हैं। गहरी research के लिए Claude account का अपना `deep-research` skill है; दूसरा मत लगाओ।
+
+## हर prompt के लिए नियम
+
+Skill हर prompt पर चले, यह पक्का नहीं। इसलिए यह छोटा नियम (करीब 120 tokens):
+
+```markdown
+## Thinking rules
+- Before answering, state the real question to yourself. If it is ambiguous in a way that changes the answer, ask.
+- In answers that matter, separate what was checked (with its source) from what is assumed. Say what was not checked.
+- For a costly or hard-to-undo decision, give the strongest case against your own recommendation first.
+- Match the depth to the stakes: small questions get short answers.
+```
 
 ## B के 3 skills
 
@@ -82,7 +111,7 @@ Script इन 3 folders के नाम project की `.git/info/exclude` म�
 
 उस machine पर Claude Code में यह लिखो, `<project>` में सही path देकर:
 
-> claude-setup repo की skills-setup/PLAN.md पढ़ो और step 1 से 5 करो। Project का path `<project>` है। हर step की जाँच करके बताओ, और जाँच पास न हो तो रुक जाओ। "बाद में" वाली सूची से कुछ install मत करना।
+> claude-setup repo की skills-setup/PLAN.md पढ़ो और step 1 से 6 करो। Project का path `<project>` है। हर step की जाँच करके बताओ, और जाँच पास न हो तो रुक जाओ। "बाद में" वाली सूची से कुछ install मत करना।
 
 ## क्या परखा गया
 

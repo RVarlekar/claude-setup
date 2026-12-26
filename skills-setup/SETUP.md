@@ -1,6 +1,6 @@
 # दूसरे system पर skills का setup (कम से कम tokens)
 
-Default में सिर्फ़ 5 हल्के skills लगते हैं। Plugin, hook या settings में कोई बदलाव नहीं होता।
+Default में 11 हल्के skills लगते हैं: 5 काम करने के और 6 सोचने-जाँचने के। Plugin, hook या settings में कोई बदलाव नहीं होता।
 हर skill उसी commit से आता है जो जाँचा गया था। पहले से मौजूद skill को script छूती नहीं है।
 
 पूरा क्रम और MoneyControl के 3 skills: [PLAN.md](PLAN.md)
@@ -39,7 +39,13 @@ Default में सिर्फ़ 5 हल्के skills लगते ह�
 | grilling | Plan पर सवाल | 152 | 1,721 |
 | grill-me | `/grill-me` से grilling चलाना | 0 | 39 |
 | handoff | `/handoff` से दूसरे agent को काम सौंपना | 0 | 927 |
-| **Default कुल** | | **611** (मोटे तौर पर 150 tokens) | |
+| think-evidence-vs-inference-sort | सबूत, अंदाज़ा और मान्यता अलग करना | 354 | 4,486 |
+| think-draft-blind-verification | याद से लिखे तथ्यों की जाँच, ऐसे agent से जिसने जवाब नहीं देखा | 552 | 19,225 |
+| strategy-red-team | Plan की सबसे कमज़ोर मान्यता पर हमला | 385 | 4,055 |
+| prompt-optimizer | Prompt की जाँच और सुधार | 332 | 4,237 |
+| thinking-pre-mortem | `/thinking-pre-mortem`: मान लो plan फ़ेल हुआ, क्यों? | 0 | 3,453 |
+| thinking-scientific-method | `/thinking-scientific-method`: असली वजह परखकर ढूँढना | 0 | 4,014 |
+| **Default कुल** | | **2,234** (मोटे तौर पर 560 tokens) | |
 | writing-for-agents (extra) | AGENTS.md / CLAUDE.md साफ़ रखना | 103 | 10,733 |
 | ui-ux-pro-max (extra) | UI और chart की सलाह | 497 | 18,137 |
 | archify (extra) | Diagrams | 590 | 23,740 |
@@ -58,7 +64,7 @@ bash setup-skills.sh archify
 
 एक से ज़्यादा: Windows में `-Extra archify,ui-ux-pro-max`, Mac में `archify ui-ux-pro-max`।
 
-`ui-ux-pro-max` को सिर्फ़ UI वाले project में लगाना सस्ता है, ताकि बाकी projects में उसका खर्च न आए। Windows में `-Target <project>\.claude\skills`, Mac में आगे `SKILLS_TARGET=<project>/.claude/skills`। ध्यान रहे, 5 default skills भी उसी folder में जाएँगे।
+`ui-ux-pro-max` को सिर्फ़ UI वाले project में लगाना सस्ता है, ताकि बाकी projects में उसका खर्च न आए। Windows में `-Target <project>\.claude\skills`, Mac में आगे `SKILLS_TARGET=<project>/.claude/skills`। ध्यान रहे, 11 default skills भी उसी folder में जाएँगे।
 
 ## Tokens बचाने के लिए
 

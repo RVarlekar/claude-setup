@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Copies reviewed skill folders from GitHub, each pinned to the reviewed commit.
-# Default: 5 small skills (few tokens). Heavier ones only when named:
+# Default: 11 small skills (about 560 tokens). Heavier ones only when named:
 #   archify  ui-ux-pro-max  writing-for-agents
 # No plugins, hooks or settings changes. An existing skill folder is skipped, never overwritten.
 # Usage: bash setup-skills.sh [extra-skill ...]
@@ -54,6 +54,10 @@ fi
 if want archify; then get tt-a1i/archify 61a8366a3cb50b2c6c69a0b9570adce324bcce15 archify; fi
 get obra/superpowers 522986dabe61efd8bee711a6ffe30df679cf6195 skills/verification-before-completion skills/receiving-code-review
 get mattpocock/skills 688f28b1fffc493a91d0d92f4a41ec1a8a853194 skills/productivity/handoff skills/productivity/grilling skills/productivity/grill-me
+get product-on-purpose/thinking-framework-skills b3d13f735f1632c70ca43863cc4c15c4538a3d28 skills/think-draft-blind-verification skills/think-evidence-vs-inference-sort
+get phuryn/pm-skills 9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef pm-execution/skills/strategy-red-team
+get getsentry/skills 6bc9c0e69772c3511c424a063e78f396566927dd skills/prompt-optimizer
+get tjboudreaux/cc-thinking-skills 7b8fece345dfaa11773be7152ccd194589cb5437 skills/thinking-pre-mortem skills/thinking-scientific-method
 if want writing-for-agents; then get mattpocock/skills 688f28b1fffc493a91d0d92f4a41ec1a8a853194 skills/productivity/writing-for-agents; fi
 if want ui-ux-pro-max; then get nextlevelbuilder/ui-ux-pro-max-skill 05005b894a4aea3a95158811623df70d3e7ce00d .claude/skills/ui-ux-pro-max; fi
 echo "Done: $TARGET"
