@@ -1,5 +1,7 @@
 {
     "githubUser":  "RVarlekar",
+    "commitName":  "RVarlekar",
+    "commitEmail":  "55569158+RVarlekar@users.noreply.github.com",
     "ownAccounts":  [
                         "RVarlekar",
                         "FS-RahulKumarVarlekar"
@@ -26,6 +28,6 @@
                 ],
     "maxFileMB":  95,
     "maxNewContentMB":  500,
-    "newRepoVisibility":  "public",
+    "newRepoVisibility":  "private",
     "setupSync":  "R:\\PersonalProject\\claude-setup\\sync.ps1"
 }

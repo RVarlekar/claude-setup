@@ -1,0 +1,4 @@
+# Name on commits in personal projects. ~/.gitconfig includes this file only for R:/PersonalProject/
+[user]
+	name = RVarlekar
+	email = 55569158+RVarlekar@users.noreply.github.com

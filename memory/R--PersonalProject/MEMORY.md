@@ -1,4 +1,4 @@
-- [Daily 4 PM GitHub backup](daily-4pm-github-backup.md) — all R:\PersonalProject work pushed 16:00 to RVarlekar; new repos PUBLIC
+- [Daily 4 PM GitHub backup](daily-4pm-github-backup.md) — all R:\PersonalProject work pushed 16:00 to RVarlekar; new repos PRIVATE (since 2026-12-28)
 - [Daily 5 PM push + merge](daily-5pm-push-merge.md) — by 17:00: work resolved, A2A resolved, pushed, merged to main conflict-free
 - [Session discussions repo](session-discussions-repo.md) — claude_session_backup (branch discussions), synced 15:50, keep updating
 - [User working style](user-working-style.md) — Hindi replies, closing sections, free/local, R: only, discuss first

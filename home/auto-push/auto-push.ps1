@@ -20,6 +20,7 @@ $env:GIT_TERMINAL_PROMPT = '0'
 $cfg   = Get-Content $ConfigPath -Raw | ConvertFrom-Json
 $user  = $cfg.githubUser
 $own   = @($cfg.ownAccounts)
+$ident = @(); if ($cfg.commitName -and $cfg.commitEmail) { $ident = @('-c', "user.name=$($cfg.commitName)", '-c', "user.email=$($cfg.commitEmail)") }   # backups never carry the office name of the global git config
 $maxFileBytes = [int64]$cfg.maxFileMB * 1MB
 $maxNewBytes  = [int64]$cfg.maxNewContentMB * 1MB
 $visibility   = if ($cfg.newRepoVisibility -eq 'public') { 'public' } else { 'private' }   # new repos only; existing repos keep theirs
@@ -195,7 +196,7 @@ function Invoke-ProjectBackup([string]$Repo, [string]$Name, [string[]]$NestedRel
     $committed = $false
     if ($GitExit -ne 0) {
         $msg = "chore(auto-backup): daily snapshot $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
-        $o = Invoke-RepoGit $Repo @('commit', '-q', '-m', $msg)
+        $o = Invoke-RepoGit $Repo ($ident + @('commit', '-q', '-m', $msg))
         if ($GitExit -ne 0) { $o | ForEach-Object { Write-Log "  $_" }; Add-Summary $Name 'FAILED: commit failed (hook?) - see log'; return }
         $committed = $true
     }

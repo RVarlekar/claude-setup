@@ -7,6 +7,7 @@
     "settings.json",
     "auto-push/auto-push.ps1",
     "auto-push/config.json",
+    "auto-push/personal.gitconfig",
     "scheduled-tasks/trading-brain-research-run/SKILL.md",
     "local-ci/local-ci.ps1"
   ],

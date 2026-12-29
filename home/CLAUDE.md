@@ -7,8 +7,8 @@
   It checks every project under `R:\PersonalProject`, commits pending work and pushes it.
 - **GitHub account for all R:\PersonalProject work = `RVarlekar`** (never `FS-RahulKumarVarlekar`,
   even though that is the active `gh` account). Use `gh auth token --user RVarlekar` / `GH_TOKEN` for gh calls.
-- If a project has no repo on RVarlekar, `git init` it and create a **public** repo `RVarlekar/<folder-name>`
-  (my decision, 2026-12-07; `config.json` -> `newRepoVisibility`). Existing repos keep their visibility.
+- If a project has no repo on RVarlekar, `git init` it and create a **private** repo `RVarlekar/<folder-name>`
+  (my decision, 2026-12-28; it was public before; `config.json` -> `newRepoVisibility`). Existing repos keep their visibility.
   Public is irreversible: scan a new folder for secrets before its first push, and never publish office/shared code.
 - Before pushing: never commit secrets (.env, keys, tokens), no files > 95 MB, never force-push.
   If a push is rejected, push to `auto-backup/<branch>/<date>` instead of overwriting.
