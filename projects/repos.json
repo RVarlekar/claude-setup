@@ -30,6 +30,11 @@
         "branch":  "discussions"
     },
     {
+        "folder":  "claude-call-router",
+        "url":  "https://github.com/RVarlekar/claude-call-router.git",
+        "branch":  "main"
+    },
+    {
         "folder":  "claude-setup",
         "url":  "https://github.com/RVarlekar/claude-setup.git",
         "branch":  "main"
@@ -75,6 +80,11 @@
     {
         "folder":  "CompanyInventory",
         "url":  "https://github.com/RVarlekar/CompanyInventory.git",
+        "branch":  "main"
+    },
+    {
+        "folder":  "customeClaudeweb",
+        "url":  "https://github.com/RVarlekar/customeClaudeweb.git",
         "branch":  "main"
     },
     {
